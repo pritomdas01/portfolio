@@ -21,7 +21,7 @@ const designs: StackItem[] = [
     description:
       "Exam-season campaign posts and carousels made to be read in seconds.",
     stack: ["Posts", "Carousel", "Canva"],
-    image: "/designs/sdcu-exam-batch.jpg",
+    image: "/designs/nfs-rangers-squad.jpg",
   },
   {
     title: "UI Concepts",
