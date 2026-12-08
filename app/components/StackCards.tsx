@@ -87,7 +87,7 @@ function Card({
             <motion.img
               src={item.image}
               alt={item.title}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-contain"
               initial={{ scale: 1.12 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
