@@ -32,6 +32,15 @@ const designs: StackItem[] = [
     stack: ["Figma", "Landing", "Mobile"],
     image: "/designs/math-strivers-launch.jpg",
   },
+{
+    title: "Course",
+    color: "#fcd34d",
+    tag: "UI",
+    description:
+      "Course launch .",
+    stack: ["Canva", "Mobile"],
+    image: "/designs/math-strivers-free-course.jpg",
+  },
 ];
 
 export default function Designs() {
@@ -48,3 +57,4 @@ export default function Designs() {
     </section>
   );
 }
+// public/designs/math-strivers-free-course.jpg
