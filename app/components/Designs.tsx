@@ -19,8 +19,8 @@ const designs: StackItem[] = [
     color: "#c4b5fd",
     tag: "Graphics",
     description:
-      "Exam-season campaign posts and carousels made to be read in seconds.",
-    stack: ["Posts", "Carousel", "Canva"],
+      "Its a poster about player list for NFS Rangers Team",
+    stack: ["Posts", "Canva"],
     image: "/designs/nfs-rangers-squad.jpg",
   },
   {
