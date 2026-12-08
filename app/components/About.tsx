@@ -3,15 +3,14 @@
 import { motion } from 'framer-motion';
 
 const stats = [
-  { label: 'Projects Built', value: '10+' },
-  { label: 'Technologies', value: '15+' },
+  { label: 'Projects Built', value: '3+' },
+  { label: 'Technologies', value: '6+' },
   { label: 'Cups of Tea', value: '∞' },
 ];
 
 const skills = [
-  'Next.js', 'React', 'TypeScript', 'Python',
-  'Supabase', 'Tailwind CSS', 'Framer Motion', 'SQL',
-  'Graphic Design',
+  'Next.js','Python','Graphic Design',
+  'Supabase', 'Tailwind CSS','AI Tools'
 ];
 
 export default function About() {
