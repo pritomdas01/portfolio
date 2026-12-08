@@ -12,7 +12,7 @@ const projects: StackItem[] = [
       "AI-powered university admission prep for Bangladeshi students, with MCQ tests and Bengali explanations.",
     stack: ["Next.js", "Supabase", "Claude"],
     image: "/projects/math-strivers.jpg",
-    href: "hhttps://admission-ai-rho.vercel.app/", // TODO real link
+    href: "https://admission-ai-rho.vercel.app/", // TODO real link
   },
   {
     title: "Fluent BD",
