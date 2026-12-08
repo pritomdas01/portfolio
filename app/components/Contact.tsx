@@ -3,11 +3,11 @@
 import { motion } from "framer-motion";
 
 // TODO: replace with your real links and email.
-const EMAIL = "your@gmail.com";
+const EMAIL = "contact.pritom01@gmail.com";
 const socials = [
   { label: "GitHub", href: "https://github.com/pritomdas01" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/your-handle" },
-  { label: "Facebook", href: "https://facebook.com/your-handle" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pritomdas01/" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61590079963436" },
 ];
 
 export default function Contact() {
