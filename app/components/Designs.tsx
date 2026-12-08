@@ -12,7 +12,7 @@ const designs: StackItem[] = [
     description:
       "Logo, color system and social graphics for an admission prep brand.",
     stack: ["Logo", "Social", "Brand kit"],
-    image: "/designs/branding.png",
+    image: "/designs/math-strivers-logo.jpg",
   },
   {
     title: "Social Media Posts",
@@ -21,7 +21,7 @@ const designs: StackItem[] = [
     description:
       "Exam-season campaign posts and carousels made to be read in seconds.",
     stack: ["Posts", "Carousel", "Canva"],
-    image: "/designs/social.png",
+    image: "/designs/sdcu-exam-batch.jpg",
   },
   {
     title: "UI Concepts",
@@ -30,7 +30,7 @@ const designs: StackItem[] = [
     description:
       "Interface explorations and landing page concepts before they hit code.",
     stack: ["Figma", "Landing", "Mobile"],
-    image: "/designs/ui.png",
+    image: "/designs/math-strivers-launch.jpg",
   },
 ];
 
