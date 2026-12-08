@@ -2,28 +2,32 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import Image from 'next/image';
 
 const projects = [
   {
-    title: 'Admission AI',
+    title: 'Math Strivers',
     description: 'AI-powered university admission prep platform for Bangladeshi students with MCQ tests and Bengali explanations.',
     tags: ['Next.js', 'Supabase', 'Gemini AI'],
     status: 'Ongoing',
-    link: '#',
+    link: 'https://admission-ai-rho.vercel.app/',
+    image: '/projects/math-strivers.jpg',
   },
   {
     title: 'Fluent BD',
     description: 'English learning platform with AI tutor, voice responses, and interactive lessons.',
     tags: ['Next.js', 'ElevenLabs', 'Supabase'],
     status: 'Completed',
-    link: '#',
+    link: '',
+    image: '',
   },
   {
     title: 'GST Rank Estimator',
     description: 'Tool for estimating GST exam ranks with mark-based prediction and dashboard views.',
     tags: ['HTML', 'JavaScript', 'localStorage'],
     status: 'Completed',
-    link: '#',
+    link: '',
+    image: '',
   },
 ];
 
@@ -56,9 +60,9 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className="relative group cursor-pointer"
+      className="relative group"
     >
-      <div className="backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8 hover:border-violet-500/30 transition-all duration-300 hover:bg-white/[0.05]">
+      <div className="backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] h-full rounded-2xl p-6 md:p-8 hover:border-violet-500/30 transition-all duration-300 hover:bg-white/[0.05]">
         {/* Status badge */}
         <div className="absolute top-6 right-6">
           <span className={`text-xs px-3 py-1 rounded-full font-medium ${
@@ -73,9 +77,13 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           </span>
         </div>
 
-        {/* Image placeholder */}
-        <div className="w-full h-40 bg-gradient-to-br from-violet-600/10 to-blue-600/10 rounded-xl mb-6 border border-white/5 flex items-center justify-center">
-          <span className="text-white/20 text-sm">Project Preview</span>
+        {/* Preview */}
+        <div className="relative w-full h-40 bg-gradient-to-br from-violet-600/10 to-blue-600/10 rounded-xl mt-6 mb-6 border border-white/5 flex items-center justify-center overflow-hidden">
+          {project.image ? (
+            <Image src={project.image} alt={project.title} fill sizes="(min-width: 768px) 360px, 90vw" className="object-cover" />
+          ) : (
+            <span className="text-white/30 text-2xl font-bold">{project.title}</span>
+          )}
         </div>
 
         <h3 className="text-xl font-bold mb-3 group-hover:text-violet-300 transition-colors">
@@ -90,6 +98,17 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             </span>
           ))}
         </div>
+
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block px-5 py-2.5 bg-violet-600 hover:bg-violet-500 rounded-full text-sm font-medium transition-colors"
+          >
+            Visit Website ↗
+          </a>
+        )}
       </div>
     </motion.div>
   );
@@ -97,7 +116,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-32 px-6 max-w-6xl mx-auto">
+    <section id="projects" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +125,7 @@ export default function Projects() {
         className="mb-16"
       >
         <p className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-4">Work</p>
-        <h2 className="text-5xl font-bold">
+        <h2 className="text-4xl md:text-5xl font-bold">
           Projects<span className="text-violet-400">.</span>
         </h2>
       </motion.div>

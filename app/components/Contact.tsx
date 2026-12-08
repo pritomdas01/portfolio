@@ -2,9 +2,18 @@
 
 import { motion } from 'framer-motion';
 
+// No backend: the form opens the visitor's email app with the message filled in.
+function sendEmail(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  const data = new FormData(e.currentTarget);
+  const subject = `Portfolio message from ${data.get('name')}`;
+  const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+  window.location.href = `mailto:contact.pritom01@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function Contact() {
   return (
-    <section id="contact" className="py-32 px-6 max-w-6xl mx-auto">
+    <section id="contact" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -13,7 +22,7 @@ export default function Contact() {
         className="mb-16"
       >
         <p className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-4">Contact</p>
-        <h2 className="text-5xl font-bold">
+        <h2 className="text-4xl md:text-5xl font-bold">
           Get in Touch<span className="text-violet-400">.</span>
         </h2>
       </motion.div>
@@ -33,13 +42,13 @@ export default function Contact() {
             
             {/* ফিক্স করা ইমেল লিঙ্ক */}
             <a
-              href="mailto:pritomdas@example.com"
-              className="flex items-center gap-4 text-white/60 hover:text-violet-400 transition-colors group"
+              href="mailto:contact.pritom01@gmail.com"
+              className="flex items-center gap-4 break-all text-white/60 hover:text-violet-400 transition-colors group"
             >
-              <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-violet-500/40 transition-colors">
+              <span className="shrink-0 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-violet-500/40 transition-colors">
                    @
                </span>
-              pritomdas@example.com
+              contact.pritom01@gmail.com
             </a>
             
             {/* ফিক্স করা গিটহাব লিঙ্ক */}
@@ -47,9 +56,9 @@ export default function Contact() {
               href="https://github.com/pritomdas01"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 text-white/60 hover:text-violet-400 transition-colors group"
+              className="flex items-center gap-4 break-all text-white/60 hover:text-violet-400 transition-colors group"
             >
-              <span className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-violet-500/40 transition-colors">
+              <span className="shrink-0 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-violet-500/40 transition-colors">
                    GH
             </span>
               github.com/pritomdas01
@@ -57,7 +66,8 @@ export default function Contact() {
           </div>
         </motion.div>
          {/* Footer  */}
-        <motion.div
+        <motion.form
+          onSubmit={sendEmail}
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -66,27 +76,34 @@ export default function Contact() {
         >
           <input
             type="text"
+            name="name"
+            required
             placeholder="Your Name"
             className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4 text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors"
           />
           <input
             type="email"
+            name="email"
+            required
             placeholder="Your Email"
             className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4 text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors"
           />
           <textarea
             rows={4}
+            name="message"
+            required
             placeholder="Your Message"
             className="w-full bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4 text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50 transition-colors resize-none"
           />
           <motion.button
+            type="submit"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="w-full py-4 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/25"
           >
-            Send Message
+            Send via Email
           </motion.button>
-        </motion.div>
+        </motion.form>
       </div>
 
       <motion.div
@@ -94,7 +111,7 @@ export default function Contact() {
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
   transition={{ delay: 0.5, duration: 0.8 }}
-  className="mt-32 pt-12 pb-8 border-t border-white/[0.05] flex flex-col items-center gap-4"
+  className="mt-20 md:mt-32 pt-12 pb-8 border-t border-white/[0.05] flex flex-col items-center gap-4"
 >
   {/* সোশ্যাল লিঙ্কস */}
   <div className="flex gap-8 mb-2">
@@ -106,11 +123,13 @@ export default function Contact() {
     >
       Github
     </a>
-    <a 
-      href="#" 
+    <a
+      href="https://www.facebook.com/profile.php?id=61590079963436"
+      target="_blank"
+      rel="noopener noreferrer"
       className="text-white/20 hover:text-violet-400 transition-all duration-300 text-xs tracking-widest uppercase"
     >
-      LinkedIn
+      Facebook
     </a>
   </div>
 

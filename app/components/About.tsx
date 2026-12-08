@@ -11,11 +11,12 @@ const stats = [
 const skills = [
   'Next.js', 'React', 'TypeScript', 'Python',
   'Supabase', 'Tailwind CSS', 'Framer Motion', 'SQL',
+  'Graphic Design',
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-32 px-6 max-w-6xl mx-auto">
+    <section id="about" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -23,12 +24,12 @@ export default function About() {
         transition={{ duration: 0.7 }}
       >
         <p className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-4">About Me</p>
-        <h2 className="text-5xl font-bold mb-16">
+        <h2 className="text-4xl md:text-5xl font-bold mb-16">
           Who I am<span className="text-violet-400">.</span>
         </h2>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-16 items-center">
+      <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* Left - Text */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -38,18 +39,18 @@ export default function About() {
           className="space-y-6"
         >
           <p className="text-white/60 text-lg leading-relaxed">
-            I'm a Mathematics Honours student and self-taught developer from
+            I'm a Nutrition and Food Science student at PSTU and a self-taught developer from
             Chittagong, Bangladesh. I build full-stack products with a focus
             on clean design and real-world impact.
           </p>
           <p className="text-white/60 text-lg leading-relaxed">
-            Currently building <span className="text-violet-400 font-medium">Admission AI</span> — 
+            Currently building <span className="text-violet-400 font-medium">Math Strivers</span> — 
             a platform helping Bangladeshi students prepare for university admissions 
             with AI-powered explanations.
           </p>
 
           {/* Stats */}
-          <div className="flex gap-10 pt-4">
+          <div className="flex flex-wrap gap-6 sm:gap-10 pt-4">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -71,7 +72,7 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] rounded-2xl p-8"
+          className="backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 md:p-8"
         >
           <p className="text-white/40 text-sm mb-6 uppercase tracking-widest">Tech Stack</p>
           <div className="flex flex-wrap gap-3">

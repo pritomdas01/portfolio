@@ -1,27 +1,22 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-const links = ['About', 'Projects', 'Collaborate', 'Contact'];
+const links = ['About', 'Education', 'Projects', 'Designs', 'Contact'];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
+  const lineOpacity = useTransform(scrollY, [0, 80], [0, 1]);
   const navBg = useTransform(scrollY, [0, 80], ['rgba(5,5,5,0)', 'rgba(5,5,5,0.85)']);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <motion.nav
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      style={{ backgroundColor: navBg }}
+      style={{ backgroundColor: open ? 'rgba(5,5,5,0.97)' : navBg }}
       className="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl"
     >
       {/* violet glow line at bottom instead of white border */}
@@ -29,7 +24,7 @@ export default function Navbar() {
         className="absolute bottom-0 left-0 right-0 h-px"
         style={{
           background: 'linear-gradient(90deg, transparent, rgba(139,92,246,0.4), transparent)',
-          opacity: useTransform(scrollY, [0, 80], [0, 1]),
+          opacity: lineOpacity,
         }}
       />
 
@@ -42,7 +37,7 @@ export default function Navbar() {
           <span className="text-violet-400">.</span>
         </motion.span>
 
-        <div className="flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-8">
           {links.map((link, i) => (
             <motion.a
               key={link}
@@ -57,7 +52,32 @@ export default function Navbar() {
             </motion.a>
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          className="md:hidden w-10 h-10 -mr-2 flex items-center justify-center text-2xl text-white/80"
+        >
+          {open ? '✕' : '☰'}
+        </button>
       </div>
+
+      {open && (
+        <div className="md:hidden border-t border-white/[0.06] px-6 py-2">
+          {links.map((link) => (
+            <a
+              key={link}
+              href={`#${link.toLowerCase()}`}
+              onClick={() => setOpen(false)}
+              className="block py-3 text-white/70 hover:text-white"
+            >
+              {link}
+            </a>
+          ))}
+        </div>
+      )}
     </motion.nav>
   );
 }

@@ -19,7 +19,7 @@ export default function CursorGlow() {
   return (
     <div
       ref={glowRef}
-      className="fixed pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2"
+      className="hidden md:block fixed pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2"
       style={{
         width: '400px',
         height: '400px',

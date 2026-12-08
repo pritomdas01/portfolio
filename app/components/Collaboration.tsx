@@ -4,15 +4,14 @@ import { motion } from 'framer-motion';
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/pritomdas01', icon: '⌥' },
-  { label: 'LinkedIn', href: '#', icon: '◈' },
-  { label: 'Facebook', href: '#', icon: '◉' },
-  { label: 'Gmail', href: 'mailto:your@gmail.com', icon: '◎' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590079963436', icon: '◉' },
+  { label: 'Gmail', href: 'mailto:contact.pritom01@gmail.com', icon: '◎' },
 ];
 
 export default function Collaboration() {
   return (
-    <section id="collaborate" className="py-32 px-6 max-w-6xl mx-auto">
-      <div className="relative backdrop-blur-xl bg-white/[0.02] border border-white/[0.08] rounded-3xl p-16 overflow-hidden">
+    <section id="collaborate" className="py-20 md:py-32 px-6 max-w-6xl mx-auto">
+      <div className="relative backdrop-blur-xl bg-white/[0.02] border border-white/[0.08] rounded-3xl px-5 py-10 md:p-16 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-64 h-64 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -24,7 +23,7 @@ export default function Collaboration() {
           className="text-center mb-12"
         >
           <p className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-4">Let's Work</p>
-          <h2 className="text-5xl font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Open to Collaborate<span className="text-violet-400">.</span>
           </h2>
           <p className="text-white/40 text-lg max-w-xl mx-auto leading-relaxed">
