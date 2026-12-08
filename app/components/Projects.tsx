@@ -10,14 +10,14 @@ const projects: StackItem[] = [
     tag: "Ongoing",
     description:
       "AI-powered university admission prep for Bangladeshi students, with MCQ tests and Bengali explanations.",
-    stack: ["Next.js", "Supabase", "Gemini AI"],
-    image: "/projects/math-strivers.png",
-    href: "https://example.com", // TODO real link
+    stack: ["Next.js", "Supabase", "Claude"],
+    image: "/projects/math-strivers.jpg",
+    href: "hhttps://admission-ai-rho.vercel.app/", // TODO real link
   },
   {
     title: "Fluent BD",
     color: "#7dd3fc",
-    tag: "Completed",
+    tag: "Pending",
     description:
       "English learning platform with an AI tutor, voice responses and interactive lessons.",
     stack: ["Next.js", "ElevenLabs", "Supabase"],
@@ -27,7 +27,7 @@ const projects: StackItem[] = [
   {
     title: "GST Rank Estimator",
     color: "#b6f09c",
-    tag: "Completed",
+    tag: "Pending",
     description:
       "Estimate your GST exam rank with mark-based prediction and dashboard views.",
     stack: ["HTML", "JavaScript", "localStorage"],
