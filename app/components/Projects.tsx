@@ -21,8 +21,8 @@ const projects: StackItem[] = [
     description:
       "English learning platform with an AI tutor, voice responses and interactive lessons.",
     stack: ["Next.js", "ElevenLabs", "Supabase"],
-    image: "/projects/fluent-bd.png",
-    href: "https://example.com", // TODO real link
+    // image: "/projects/fluent-bd.png",
+    // href: "https://example.com", // TODO real link
   },
   {
     title: "GST Rank Estimator",
@@ -31,8 +31,8 @@ const projects: StackItem[] = [
     description:
       "Estimate your GST exam rank with mark-based prediction and dashboard views.",
     stack: ["HTML", "JavaScript", "localStorage"],
-    image: "/projects/gst-rank.png",
-    href: "https://example.com", // TODO real link
+    // image: "/projects/gst-rank.png",
+    // href: "https://example.com", // TODO real link
   },
 ];
 
