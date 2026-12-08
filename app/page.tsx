@@ -1,24 +1,22 @@
-import CursorGlow from './components/CursorGlow';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
-import Projects from './components/Projects';
-import Designs from './components/Designs';
-import Collaboration from './components/Collaboration';
-import Contact from './components/Contact';
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import Bento from "./components/Bento";
+import Strategy from "./components/Strategy";
+import Education from "./components/Education";
+import Projects from "./components/Projects";
+import Designs from "./components/Designs";
+import Contact from "./components/Contact";
 
 export default function Home() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white overflow-x-hidden">
-      <CursorGlow />
+    <main>
       <Navbar />
       <Hero />
-      <About />
+      <Bento />
+      <Strategy />
       <Education />
       <Projects />
       <Designs />
-      <Collaboration />
       <Contact />
     </main>
   );

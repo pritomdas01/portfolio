@@ -1,131 +1,99 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { motion } from "framer-motion";
 
-const roles = ['Builder.', 'Developer.', 'Problem Solver.', 'Founder.'];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
-  const [currentRole, setCurrentRole] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const role = roles[currentRole];
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-
-    if (!deleting && displayed.length < role.length) {
-      timeout = setTimeout(() => setDisplayed(role.slice(0, displayed.length + 1)), 80);
-    } else if (!deleting && displayed.length === role.length) {
-      timeout = setTimeout(() => setDeleting(true), 2000);
-    } else if (deleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
-    } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setCurrentRole((prev) => (prev + 1) % roles.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayed, deleting, currentRole]);
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-24">
-      {/* Background glow blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl" style={{ animationDelay: '1.5s' }} />
-
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-between gap-10">
-        <div className="text-center md:text-left">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
+    <section
+      id="top"
+      className="grid min-h-screen grid-cols-1 bg-[#111] md:grid-cols-2"
+    >
+      {/* Left: copy */}
+      <div className="flex flex-col justify-center px-6 pb-12 pt-28 md:px-[76px]">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-6 font-medium"
+          transition={{ duration: 0.6, ease }}
+          className="mb-8 inline-flex w-fit items-center gap-2 rounded-full bg-black px-3.5 py-2 text-xs"
         >
-          Hey, I'm
-        </motion.p>
+          <span className="pulse-dot h-2 w-2 rounded-full bg-[#b6f09c]" />
+          Open for new projects
+        </motion.span>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight mb-6"
+          transition={{ duration: 0.8, delay: 0.1, ease }}
+          className="max-w-[560px] text-[44px] font-light leading-[1.08] tracking-tight md:text-[56px]"
         >
-          Pritom
-          <span className="text-violet-400">.</span>
+          Built to solve real problems, designed to feel{" "}
+          <span className="text-[var(--accent)]">effortless</span>.
         </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="text-2xl md:text-3xl text-white/60 mb-8 h-10 flex items-center justify-center md:justify-start gap-2"
-        >
-          <span>{displayed}</span>
-          <span className="w-0.5 h-7 bg-violet-400 animate-pulse" />
-        </motion.div>
-
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="text-white/40 text-lg max-w-xl mx-auto md:mx-0 mb-10 leading-relaxed"
+          transition={{ duration: 0.8, delay: 0.2, ease }}
+          className="mt-8 max-w-[480px] text-lg leading-relaxed text-[#777]"
         >
-          I build tools that actually solve problems — clean code, great UX, and things that ship.
+          I&apos;m a developer and designer from Chittagong, building
+          AI-powered products with modern web technologies.
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+        <motion.a
+          href="#projects"
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-4"
+          transition={{ duration: 0.8, delay: 0.3, ease }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          className="mt-10 w-fit rounded-full bg-white px-8 py-4 text-sm font-medium text-black"
         >
-          <a
-            href="#projects"
-            className="text-center px-8 py-3 bg-violet-600 hover:bg-violet-500 text-white rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/25"
-          >
-            View Projects
-          </a>
-          
-          <a
-            href="#collaborate"
-            className="text-center px-8 py-3 border border-white/10 hover:border-violet-400/50 text-white/70 hover:text-white rounded-full text-sm font-medium transition-all duration-300"
-          >
-            Let's Collaborate
-          </a>
-        </motion.div>
-        </div>
+          Find out more
+        </motion.a>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: 0.7 }}
-          className="relative shrink-0 w-48 h-60 sm:w-56 sm:h-72 md:w-80 md:h-[26rem] rounded-[2rem] overflow-hidden border border-violet-500/30 shadow-2xl shadow-violet-500/20"
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="mt-14 text-xs leading-6 text-[#666]"
         >
-          <Image
-            src="/pritom.jpg"
-            alt="Pritom Das"
-            fill
-            sizes="(min-width: 768px) 320px, 224px"
-            loading="eager"
-            className="object-cover"
-          />
-        </motion.div>
+          Find me at{" "}
+          <a
+            href="https://github.com/pritomdas01"
+            className="text-[var(--accent)] underline"
+          >
+            GitHub
+          </a>{" "}
+          and{" "}
+          <a href="#contact" className="text-[var(--accent)] underline">
+            LinkedIn
+          </a>
+          .
+          <br />
+          {/* TODO: put a real PDF at /public/resume.pdf */}
+          Download my{" "}
+          <a href="/resume.pdf" className="text-[var(--accent)] underline">
+            resume
+          </a>
+        </motion.p>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Right: full-height photo */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        initial={{ opacity: 0, scale: 1.06 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease }}
+        className="relative min-h-[420px] overflow-hidden bg-[#8a847d]"
       >
-        <span className="text-white/20 text-xs tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-px h-8 bg-gradient-to-b from-violet-400/50 to-transparent"
+        {/* Put your photo at /public/pritom.jpg */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/pritom.jpg"
+          alt="Pritom Das"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </motion.div>
     </section>

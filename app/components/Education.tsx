@@ -1,101 +1,84 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
-// Newest first. Add year / GPA to `details` when ready, e.g. 'GPA: 5.00'
-const education = [
+const items = [
   {
-    hash: 'c3-pstu',
-    level: 'University',
-    name: 'Patuakhali Science and Technology University',
-    group: 'B.Sc. in Nutrition and Food Science',
-    details: [] as string[],
+    hash: "c3-pstu",
+    level: "University",
+    name: "Patuakhali Science and Technology University",
+    badge: "B.Sc. in Nutrition and Food Science",
     current: true,
   },
+  { hash: "b2-hsc", level: "HSC", name: "Sir Ashutosh Government College" },
   {
-    hash: 'b2-hsc',
-    level: 'HSC',
-    name: 'Sir Ashutosh Government College',
-    group: 'Science',
-    details: [] as string[],
-    current: false,
-  },
-  {
-    hash: 'a1-ssc',
-    level: 'SSC',
-    name: 'Mirza Ahmed Ispahani Smriti Bidyalaya',
-    group: 'Science',
-    details: [] as string[],
-    current: false,
+    hash: "a1-ssc",
+    level: "SSC",
+    name: "Mirza Ahmed Ispahani Smriti Bidyalaya",
   },
 ];
 
 export default function Education() {
-  const [active, setActive] = useState(0);
-
   return (
-    <section id="education" className="py-20 md:py-32 px-6 max-w-4xl mx-auto">
-      <p className="text-violet-400 text-sm tracking-[0.3em] uppercase mb-4">Education</p>
-      <h2 className="text-4xl md:text-5xl font-bold mb-10">
-        My journey<span className="text-violet-400">.</span>
-      </h2>
+    <section id="education" className="bg-black px-6 py-28">
+      <div className="mx-auto max-w-[860px]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="text-sm text-[#8a8a8a]">Education</p>
+          <h2 className="mt-3 text-5xl font-light tracking-tight">
+            My journey<span className="text-[var(--accent)]">.</span>
+          </h2>
+        </motion.div>
 
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] overflow-hidden">
-        <div className="flex items-center gap-2 px-5 py-3 border-b border-white/[0.06]">
-          <span className="w-3 h-3 rounded-full bg-red-400/70" />
-          <span className="w-3 h-3 rounded-full bg-yellow-400/70" />
-          <span className="w-3 h-3 rounded-full bg-emerald-400/70" />
-          <span className="ml-3 font-mono text-xs text-white/40">$ git log --education</span>
-        </div>
-
-        <ol className="p-5 md:p-8">
-          {education.map((item, i) => (
-            <motion.li
-              key={item.hash}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-              className="relative pl-8 pb-6 last:pb-0"
-            >
-              {i < education.length - 1 && (
-                <span className="absolute left-[7px] top-5 bottom-0 w-px bg-violet-500/30" />
-              )}
-              <span
-                className={`absolute left-0 top-1.5 w-4 h-4 rounded-full border-2 border-violet-400 ${
-                  active === i ? 'bg-violet-400 shadow-lg shadow-violet-500/60' : 'bg-[#050505]'
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                aria-expanded={active === i}
-                className="w-full text-left"
+        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]">
+          <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+            <i className="h-3 w-3 rounded-full bg-[#c45b5b]" />
+            <i className="h-3 w-3 rounded-full bg-[#c9a227]" />
+            <i className="h-3 w-3 rounded-full bg-[#2f9e6f]" />
+            <span className="ml-3 font-mono text-xs text-[#777]">
+              $ git log --education
+            </span>
+          </div>
+          <div className="relative p-8">
+            <div className="absolute bottom-12 left-[39px] top-12 w-px bg-white/15" />
+            {items.map((it, i) => (
+              <motion.div
+                key={it.hash}
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.12 }}
+                className="relative flex gap-6 pb-10 last:pb-0"
               >
-                <span className="font-mono text-xs text-violet-400/80">
-                  {item.hash} · {item.level}
-                  {item.current && <span className="ml-2 text-emerald-300">(HEAD → studying)</span>}
-                </span>
-                <span className="block mt-1 text-lg font-semibold">{item.name}</span>
-              </button>
-
-              {active === i && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-3 flex flex-wrap gap-2"
-                >
-                  {[item.group, ...item.details].map((d) => (
-                    <span key={d} className="font-mono text-xs px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-200">
-                      {d}
+                <span
+                  className={`relative z-10 mt-1 h-4 w-4 shrink-0 rounded-full border-2 border-white ${
+                    it.current ? "bg-white" : "bg-[#0b0b0b]"
+                  }`}
+                />
+                <div>
+                  <p className="font-mono text-xs text-[#9a9a9a]">
+                    {it.hash} · {it.level}
+                    {it.current && (
+                      <span className="ml-2 text-[#6ee7b7]">
+                        (HEAD → studying)
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-1 text-lg font-medium">{it.name}</p>
+                  {it.badge && (
+                    <span className="mt-3 inline-block rounded-full border border-white/15 px-3 py-1 font-mono text-xs">
+                      {it.badge}
                     </span>
-                  ))}
-                </motion.div>
-              )}
-            </motion.li>
-          ))}
-        </ol>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
