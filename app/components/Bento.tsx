@@ -6,19 +6,19 @@ import { AnimatePresence, motion } from "framer-motion";
 // TODO: replace these with REAL quotes from students/users before launch.
 const quotes = [
   {
-    text: "Replace this with a real quote from a student or user of Math Strivers.",
-    name: "Name",
-    role: "Role, Institution",
+    text: "Admission prep shouldn't feel confusing. I build tools that give students a clear plan.",
+    name: "Pritom",
+    role: "Funder, Math Strivers",
   },
   {
-    text: "Replace this with a real quote about Fluent BD or another project.",
-    name: "Name",
-    role: "Role, Institution",
+    text: "I design and code, so I can take an idea all the way to a live website.",
+    name: "Pritom",
+    role: "Designer & Developer",
   },
   {
-    text: "Replace this with a real quote from a collaborator or client.",
-    name: "Name",
-    role: "Role, Company",
+    text: "Clean design, fast websites, and attention to the small details.",
+    name: "Pritom",
+    role: "Web & Graphic Design",
   },
 ];
 
